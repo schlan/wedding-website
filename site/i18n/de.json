@@ -150,7 +150,7 @@
     },
     "s4": {
       "title": "Seid dabei",
-      "intro": "Die Trauung am Freitag und das Grillen am Sonntag sind gesetzt. Diese beiden helfen uns bei der Planung.",
+      "intro": "Die Trauung am Freitag und das Grillen am Sonntag sind gesetzt. Das hier hilft uns bei der Planung.",
       "pizza": "Pizzaabend am Donnerstag",
       "pizzaYes": "Wir sind dabei",
       "pizzaLater": "Wir kommen später",
@@ -158,7 +158,13 @@
       "wineText": "Ein Besuch auf einem Weingut in der Nähe. Details folgen.",
       "wineYes": "Ja, gern",
       "wineMaybe": "Vielleicht",
-      "wineNo": "Eher nicht"
+      "wineNo": "Eher nicht",
+      "beauty": "Freitag: Haare & Make-up",
+      "beautyText": "Am Hochzeitstag gibt es in der Villa einen Haar- und Make-up-Service. Ganz freiwillig und auf eigene Kosten: {price}. Tippt an, was ihr für wen möchtet.",
+      "beautyPrice": "{price} € pro Person",
+      "beautyPriceTbc": "Preis folgt",
+      "hair": "Haare",
+      "makeup": "Make-up"
     },
     "s5": {
       "title": "Essen & Allergien",
@@ -195,7 +201,8 @@
       "emailPlaceholder": "ihr@beispiel.de",
       "emailInvalid": "Diese E-Mail-Adresse sieht nicht ganz richtig aus.",
       "privacy": "Wir nutzen eure Antworten nur, um das Wochenende zu planen.",
-      "note": "Eine Nachricht an uns (optional)"
+      "note": "Eine Nachricht an uns (optional)",
+      "beauty": "Haare & Make-up:"
     },
     "thanks": {
       "title": "Grazie!",

@@ -16,6 +16,7 @@
 var SHEETS = { guests: 'Guests', settings: 'Settings', responses: 'Responses', latest: 'Latest', summary: 'Summary' };
 var GUEST_HEADERS = ['code', 'household', 'guest_id', 'name', 'child', 'lang', 'invite_url', 'notes', 'plus_one'];
 var MAX_ADDED = 6;
+var BEAUTY = { hair: 'Hair', makeup: 'Make-up' }; // optional hair & make-up on the wedding day
 var MAX_TEXT = 500;
 var CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789'; // no 0 O o 1 l I
 
@@ -35,7 +36,7 @@ var FLAT_HEADERS = [
   'status', 'attending_names', 'not_attending_names', 'n_adults', 'n_kids', 'n_people', 'n_plus_ones',
   'arrival_day', 'arrival_time', 'departure_day',
   'travel_mode', 'airport', 'station', 'pickup', 'travel_details',
-  'pizza', 'pizza_people', 'wine', 'wine_people', 'wine_maybe_people',
+  'pizza', 'pizza_people', 'wine', 'wine_people', 'wine_maybe_people', 'beauty_hair', 'beauty_makeup', 'beauty_detail',
   'diet_any', 'diet_vegetarian', 'diet_vegan', 'diet_gluten_free', 'diet_other', 'diet_other_text', 'diets_detail', 'allergies',
   'fridge_wishes', 'email', 'note', 'lang'
 ];
@@ -176,7 +177,8 @@ function validatePayload(p, h) {
       id: plusOf ? 'plus-' + plusOf : (isAdded ? 'added-' + added : g.id), name: name,
       child: plusOf ? false : (isAdded ? g.child !== false : known[g.id].child),
       added: isAdded || undefined, plus_one_of: plusOf || undefined, attending: g.attending, diet: diet,
-      diet_other: diet === 'other' ? text(g.diet_other) : ''
+      diet_other: diet === 'other' ? text(g.diet_other) : '',
+      beauty: g.attending && Array.isArray(g.beauty) ? Object.keys(BEAUTY).filter(function (b) { return g.beauty.indexOf(b) >= 0; }) : []
     });
   }
   // Every invited person must have an answer.
@@ -243,6 +245,11 @@ function flatten(p, h) {
     not_attending_names: no.map(nameOf).join(', '),
     n_adults: nAdults, n_kids: nKids, n_people: n,
     n_plus_ones: yes.filter(function (g) { return g.plus_one_of; }).length,
+    beauty_hair: yes.filter(function (g) { return (g.beauty || []).indexOf('hair') >= 0; }).length,
+    beauty_makeup: yes.filter(function (g) { return (g.beauty || []).indexOf('makeup') >= 0; }).length,
+    beauty_detail: yes.filter(function (g) { return (g.beauty || []).length; }).map(function (g) {
+      return nameOf(g) + ': ' + g.beauty.map(function (b) { return BEAUTY[b]; }).join(' & ');
+    }).join('; '),
     arrival_day: lbl('arrival_day'), arrival_time: lbl('arrival_time'), departure_day: lbl('departure_day'),
     travel_mode: lbl('travel_mode'), airport: lbl('airport'), station: lbl('station'),
     pickup: p.pickup === true ? true : (p.pickup === false ? false : ''),
@@ -419,7 +426,7 @@ function testSubmit() {
   var h = findHousehold(first.code);
   var payload = {
     code: String(first.code), lang: 'en', website: '',
-    guests: h.guests.map(function (g) { return { id: g.id, attending: true, diet: 'any', diet_other: '' }; })
+    guests: h.guests.map(function (g) { return { id: g.id, attending: true, diet: 'any', diet_other: '', beauty: ['hair'] }; })
       .concat([{ added: true, name: 'Test child', child: true, attending: true, diet: 'other', diet_other: 'no nuts' }]),
     arrival_day: 'thu', arrival_time: 'afternoon', departure_day: 'mon',
     travel_mode: 'fly', airport: 'flr', station: null, pickup: true, travel_details: 'TEST 123, lands 14:35',
@@ -483,6 +490,12 @@ function buildSummary(sh) {
   line('Thursday pizza night', '=SUM(' + col('pizza_people') + ')');
   line('Wine tasting: yes', '=SUM(' + col('wine_people') + ')');
   line('Wine tasting: maybe', '=SUM(' + col('wine_maybe_people') + ')');
+  gap();
+
+  title('HAIR & MAKE-UP, FRIDAY (people)');
+  line('Hair', '=SUM(' + col('beauty_hair') + ')');
+  line('Make-up', '=SUM(' + col('beauty_makeup') + ')');
+  line('Who', '=TEXTJOIN("; ",TRUE,' + col('beauty_detail') + ')');
   gap();
 
   title('FOOD (people)');

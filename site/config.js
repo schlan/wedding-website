@@ -11,6 +11,10 @@ window.SITE_CONFIG = {
   // TODO (open item 1): replace with a link to Casa Bini's exact address.
   MAPS_URL: "https://www.google.com/maps/search/?api=1&query=Casa+Bini+San+Miniato",
 
+  // TODO: price for hair & make-up on the wedding day, e.g. "60" (shown as "€60 per person").
+  // Empty shows "price to follow".
+  BEAUTY_PRICE: "",
+
   // TODO (open item 3): ceremony time on Friday, e.g. "17:00". Empty shows "Time to follow".
   CEREMONY_TIME: ""
 };

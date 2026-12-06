@@ -201,6 +201,10 @@ section[id], #top { scroll-margin-top: 12px; }
 .box { padding: 14px; border-radius: 18px; background: var(--bg); }
 .person { padding: 14px 0 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px; }
 .person__name { font-size: 19px; font-weight: 500; }
+.beauty { display: flex; flex-direction: column; gap: 10px; }
+.beauty__title { font-size: 18px; }
+.beauty__person { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; padding-top: 8px; border-top: 1px solid var(--line); }
+.beauty__name { font-size: 16px; font-weight: 500; }
 .plus-one { display: flex; flex-direction: column; gap: 10px; margin-left: 4px; padding: 4px 0 2px 14px; border-left: 2px solid var(--sage-tint); }
 .plus-one .field__label { font-size: 16px; font-weight: 400; color: var(--muted); }
 .added-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; }

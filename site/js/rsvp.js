@@ -5,6 +5,7 @@ import { submitRsvp } from "./api.js";
 const DAYS = { thu: "2027-06-03", fri: "2027-06-04", sat: "2027-06-05", sun: "2027-06-06", mon: "2027-06-07" };
 const DIETS = ["any", "vegetarian", "vegan", "gluten_free", "other"];
 const MAX_ADDED = 6;
+const BEAUTY = ["hair", "makeup"]; // optional hair & make-up on the wedding day, per person
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 let card, body, live, code, s, ui, addCounter = 0;
@@ -27,7 +28,7 @@ export function rerender() { if (s) render(); }
 // ---- State ------------------------------------------------------------------
 function initialState(guests, r) {
   const st = {
-    guests: guests.map((g) => ({ id: g.id, name: g.name, child: !!g.child, plusOneAllowed: !!g.plus_one, bringing: null, attending: null, diet: null, diet_other: "" })),
+    guests: guests.map((g) => ({ id: g.id, name: g.name, child: !!g.child, plusOneAllowed: !!g.plus_one, bringing: null, attending: null, diet: null, diet_other: "", beauty: [] })),
     arrival_day: null, arrival_time: null, departure_day: null,
     travel_mode: null, airport: null, station: null, pickup: null, travel_details: "",
     pizza: null, pizzaAuto: false, wine: null,
@@ -37,16 +38,16 @@ function initialState(guests, r) {
   if (!r) return st;
   for (const g of st.guests) {
     const prev = (r.guests || []).find((x) => x.id === g.id);
-    if (prev) Object.assign(g, { attending: prev.attending ?? null, diet: prev.diet ?? null, diet_other: prev.diet_other || "" });
+    if (prev) Object.assign(g, { attending: prev.attending ?? null, diet: prev.diet ?? null, diet_other: prev.diet_other || "", beauty: beautyFrom(prev) });
   }
   for (const prev of (r.guests || []).filter((x) => x.added && !x.plus_one_of)) {
-    st.guests.push({ id: `new-${++addCounter}`, added: true, name: prev.name || "", child: prev.child !== false, attending: prev.attending ?? true, diet: prev.diet ?? null, diet_other: prev.diet_other || "" });
+    st.guests.push({ id: `new-${++addCounter}`, added: true, name: prev.name || "", child: prev.child !== false, attending: prev.attending ?? true, diet: prev.diet ?? null, diet_other: prev.diet_other || "", beauty: beautyFrom(prev) });
   }
   for (const g of st.guests.filter((x) => x.plusOneAllowed)) {
     const prev = (r.guests || []).find((x) => x.plus_one_of === g.id);
     if (prev) {
       g.bringing = true;
-      st.guests.push(plusOneFor(g, { name: prev.name || "", diet: prev.diet ?? null, diet_other: prev.diet_other || "" }));
+      st.guests.push(plusOneFor(g, { name: prev.name || "", diet: prev.diet ?? null, diet_other: prev.diet_other || "", beauty: beautyFrom(prev) }));
     } else if (g.attending === true) {
       g.bringing = false;
     }
@@ -59,8 +60,9 @@ function initialState(guests, r) {
 }
 
 function plusOneFor(inviter, extra = {}) {
-  return { id: `plus-${inviter.id}`, added: true, plusOneOf: inviter.id, name: "", child: false, attending: true, diet: null, diet_other: "", ...extra };
+  return { id: `plus-${inviter.id}`, added: true, plusOneOf: inviter.id, name: "", child: false, attending: true, diet: null, diet_other: "", beauty: [], ...extra };
 }
+const beautyFrom = (prev) => (Array.isArray(prev.beauty) ? BEAUTY.filter((b) => prev.beauty.includes(b)) : []);
 /** Adds or removes an inviter's plus-one entry to match their answer. */
 function setBringing(g, value) {
   g.bringing = value;
@@ -90,6 +92,7 @@ function payload() {
     attending: g.attending,
     diet: g.attending ? g.diet : null,
     diet_other: g.attending && g.diet === "other" ? g.diet_other.trim() : "",
+    beauty: g.attending ? BEAUTY.filter((b) => (g.beauty || []).includes(b)) : null,
   }));
   const moving = s.travel_mode === "fly" || s.travel_mode === "train";
   const trip = anyone ? {
@@ -301,7 +304,7 @@ function step1() {
     addedCount < MAX_ADDED ? h("button", {
       type: "button", class: "link-btn", style: "align-self:flex-start", "data-key": "add",
       on: { click: () => {
-        const g = { id: `new-${++addCounter}`, added: true, name: "", child: true, attending: true, diet: null, diet_other: "" };
+        const g = { id: `new-${++addCounter}`, added: true, name: "", child: true, attending: true, diet: null, diet_other: "", beauty: [] };
         s.guests.push(g);
         ui.focus = { key: `name:${g.id}` }; render();
       } },
@@ -347,7 +350,29 @@ function step4() {
       choice("pizza", t("rsvp.s4.pizza"), [["yes", t("rsvp.s4.pizzaYes")], ["later", t("rsvp.s4.pizzaLater")]], s.pizza, (v) => { s.pizza = v; s.pizzaAuto = false; })),
     h("div", { class: "box" },
       choice("wine", t("rsvp.s4.wine"), [["yes", t("rsvp.s4.wineYes")], ["maybe", t("rsvp.s4.wineMaybe")], ["no", t("rsvp.s4.wineNo")]], s.wine, (v) => { s.wine = v; }, { hint: t("rsvp.s4.wineText") })),
+    beautyBox(),
   ];
+}
+
+/** Optional hair & make-up on the wedding day: two toggle chips per person coming. */
+function beautyBox() {
+  const price = String((window.SITE_CONFIG || {}).BEAUTY_PRICE || "").trim();
+  const priceText = price ? t("rsvp.s4.beautyPrice", { price }) : t("rsvp.s4.beautyPriceTbc");
+  return h("div", { class: "box beauty" },
+    h("span", { class: "field__label beauty__title" }, t("rsvp.s4.beauty")),
+    h("span", { class: "field__hint" }, t("rsvp.s4.beautyText", { price: priceText })),
+    ...coming().map((g) => {
+      const labelId = id("lbl");
+      return h("div", { class: "field beauty__person", role: "group", "aria-labelledby": labelId },
+        h("span", { class: "beauty__name", id: labelId }, displayName(g)),
+        h("div", { class: "chips chips--small" }, BEAUTY.map((b) => h("button", {
+          type: "button", class: "chip", "aria-pressed": String((g.beauty || []).includes(b)), "data-key": `beauty:${g.id}:${b}`,
+          on: { click: () => {
+            g.beauty = (g.beauty || []).includes(b) ? (g.beauty || []).filter((x) => x !== b) : [...(g.beauty || []), b];
+            ui.focus = { key: `beauty:${g.id}:${b}` }; render();
+          } },
+        }, t(`rsvp.s4.${b}`)))));
+    }));
 }
 
 function step5() {
@@ -373,6 +398,12 @@ function summaryRow(label, value) {
   return h("span", {}, h("b", {}, label), " ", value);
 }
 
+function beautySummary() {
+  const people = coming().filter((g) => (g.beauty || []).length)
+    .map((g) => `${displayName(g)} (${BEAUTY.filter((b) => (g.beauty || []).includes(b)).map((b) => t(`rsvp.s4.${b}`).toLowerCase()).join(", ")})`);
+  return people.length ? summaryRow(t("rsvp.s7.beauty"), people.join(", ")) : null;
+}
+
 function step7() {
   const none = nobodyComing();
   const notComing = s.guests.filter((g) => g.attending === false).map(displayName);
@@ -391,7 +422,8 @@ function step7() {
         arrive: longDate(DAYS[s.arrival_day]), time: t(`rsvp.s2.${s.arrival_time}`).toLowerCase(), leave: longDate(DAYS[s.departure_day]),
       })),
       summaryRow(t("rsvp.s7.travel"), travel),
-      summaryRow(t("rsvp.s7.wine"), wine));
+      summaryRow(t("rsvp.s7.wine"), wine),
+      beautySummary());
   }
   return [
     stepHeading(t("rsvp.s7.title")),
