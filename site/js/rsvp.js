@@ -5,6 +5,7 @@ import { submitRsvp } from "./api.js";
 const DAYS = { thu: "2027-06-03", fri: "2027-06-04", sat: "2027-06-05", sun: "2027-06-06", mon: "2027-06-07" };
 const DIETS = ["any", "vegetarian", "vegan", "gluten_free", "other"];
 const MAX_ADDED = 6;
+const UNSURE = "unsure"; // "Not sure yet" answer for the travel questions
 const BEAUTY = ["hair", "makeup"]; // optional hair & make-up on the wedding day, per person
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -315,12 +316,12 @@ function step1() {
 function step2() {
   return [
     stepHeading(t("rsvp.s2.title")),
-    choice("arrival_day", t("rsvp.s2.arrive"), ["thu", "fri", "sat"].map((d) => [d, shortDate(DAYS[d])]), s.arrival_day, (v) => {
+    choice("arrival_day", t("rsvp.s2.arrive"), [...["thu", "fri", "sat"].map((d) => [d, shortDate(DAYS[d])]), [UNSURE, t("rsvp.unsure")]], s.arrival_day, (v) => {
       s.arrival_day = v;
-      if (s.pizzaAuto && v === "thu") { s.pizza = null; s.pizzaAuto = false; }
+      if (s.pizzaAuto && (v === "thu" || v === UNSURE)) { s.pizza = null; s.pizzaAuto = false; }
     }),
-    choice("arrival_time", t("rsvp.s2.time"), ["morning", "afternoon", "evening"].map((v) => [v, t(`rsvp.s2.${v}`)]), s.arrival_time, (v) => { s.arrival_time = v; }),
-    choice("departure_day", t("rsvp.s2.leave"), ["sun", "mon"].map((d) => [d, shortDate(DAYS[d])]), s.departure_day, (v) => { s.departure_day = v; }),
+    choice("arrival_time", t("rsvp.s2.time"), [...["morning", "afternoon", "evening"].map((v) => [v, t(`rsvp.s2.${v}`)]), [UNSURE, t("rsvp.unsure")]], s.arrival_time, (v) => { s.arrival_time = v; }),
+    choice("departure_day", t("rsvp.s2.leave"), [...["sun", "mon"].map((d) => [d, shortDate(DAYS[d])]), [UNSURE, t("rsvp.unsure")]], s.departure_day, (v) => { s.departure_day = v; }),
   ];
 }
 
@@ -328,16 +329,16 @@ function step3() {
   const moving = s.travel_mode === "fly" || s.travel_mode === "train";
   return [
     stepHeading(t("rsvp.s3.title")),
-    choice("travel_mode", t("rsvp.s3.mode"), ["fly", "train", "drive"].map((v) => [v, t(`rsvp.s3.${v}`)]), s.travel_mode, (v) => {
+    choice("travel_mode", t("rsvp.s3.mode"), [...["fly", "train", "drive"].map((v) => [v, t(`rsvp.s3.${v}`)]), [UNSURE, t("rsvp.unsure")]], s.travel_mode, (v) => {
       s.travel_mode = v;
       if (v !== "fly") s.airport = null;
       if (v !== "train") s.station = null;
-      if (v === "drive") s.pickup = null;
+      if (v === "drive" || v === UNSURE) s.pickup = null;
       ["airport", "station", "pickup"].forEach(clearError);
     }),
-    s.travel_mode === "fly" ? choice("airport", t("rsvp.s3.airport"), [["psa", t("rsvp.s3.psa")], ["flr", t("rsvp.s3.flr")]], s.airport, (v) => { s.airport = v; }) : null,
-    s.travel_mode === "train" ? choice("station", t("rsvp.s3.station"), ["pisa_centrale", "firenze_smn", "smf", "granaiolo"].map((v) => [v, t(`rsvp.s3.${v}`)]), s.station, (v) => { s.station = v; }) : null,
-    moving ? choice("pickup", t("rsvp.s3.pickup"), [[true, t("rsvp.s3.pickupYes")], [false, t("rsvp.s3.pickupNo")]], s.pickup, (v) => { s.pickup = v; }) : null,
+    s.travel_mode === "fly" ? choice("airport", t("rsvp.s3.airport"), [["psa", t("rsvp.s3.psa")], ["flr", t("rsvp.s3.flr")], [UNSURE, t("rsvp.unsure")]], s.airport, (v) => { s.airport = v; }) : null,
+    s.travel_mode === "train" ? choice("station", t("rsvp.s3.station"), [...["pisa_centrale", "firenze_smn", "smf", "granaiolo"].map((v) => [v, t(`rsvp.s3.${v}`)]), [UNSURE, t("rsvp.unsure")]], s.station, (v) => { s.station = v; }) : null,
+    moving ? choice("pickup", t("rsvp.s3.pickup"), [[true, t("rsvp.s3.pickupYes")], [false, t("rsvp.s3.pickupNo")], [UNSURE, t("rsvp.unsure")]], s.pickup, (v) => { s.pickup = v; }) : null,
     moving ? textInput("travel_details", t("rsvp.s3.details"), s.travel_details, (v) => { s.travel_details = v; }, { placeholder: t("rsvp.s3.detailsPlaceholder"), autocomplete: "off" }) : null,
   ];
 }
@@ -412,16 +413,24 @@ function step7() {
   if (none) {
     summary = h("div", { class: "summary" }, h("span", {}, t("rsvp.s7.missYou")), summaryRow(t("rsvp.s7.notComing"), joinNames(notComing)));
   } else {
-    const travel = s.travel_mode === "drive" ? t("rsvp.s7.travelDrive")
-      : (s.travel_mode === "fly" ? t("rsvp.s7.travelFly", { place: t(`rsvp.s3.${s.airport}`) }) : t("rsvp.s7.travelTrain", { place: t(`rsvp.s3.${s.station}`) }))
-        + (s.pickup ? t("rsvp.s7.travelPickup") : "");
+    let travel;
+    if (s.travel_mode === "drive") travel = t("rsvp.s7.travelDrive");
+    else if (s.travel_mode === UNSURE) travel = t("rsvp.unsure");
+    else {
+      travel = s.travel_mode === "fly"
+        ? (s.airport === UNSURE ? t("rsvp.s7.travelFlyUnsure") : t("rsvp.s7.travelFly", { place: t(`rsvp.s3.${s.airport}`) }))
+        : (s.station === UNSURE ? t("rsvp.s7.travelTrainUnsure") : t("rsvp.s7.travelTrain", { place: t(`rsvp.s3.${s.station}`) }));
+      if (s.pickup === true) travel += t("rsvp.s7.travelPickup");
+      if (s.pickup === UNSURE) travel += t("rsvp.s7.travelPickupMaybe");
+    }
+    const arrive = s.arrival_day === UNSURE ? t("rsvp.s7.arriveUnsure")
+      : longDate(DAYS[s.arrival_day]) + (s.arrival_time === UNSURE ? "" : ` (${t(`rsvp.s2.${s.arrival_time}`).toLowerCase()})`);
+    const leave = s.departure_day === UNSURE ? t("rsvp.s7.leaveUnsure") : longDate(DAYS[s.departure_day]);
     const wine = { yes: t("rsvp.s4.wineYes"), maybe: t("rsvp.s4.wineMaybe"), no: t("rsvp.s4.wineNo") }[s.wine];
     summary = h("div", { class: "summary" },
       summaryRow(t("rsvp.s7.coming"), joinNames(coming().map(displayName))),
       notComing.length ? summaryRow(t("rsvp.s7.notComing"), joinNames(notComing)) : null,
-      summaryRow(t("rsvp.s7.dates"), t("rsvp.s7.datesValue", {
-        arrive: longDate(DAYS[s.arrival_day]), time: t(`rsvp.s2.${s.arrival_time}`).toLowerCase(), leave: longDate(DAYS[s.departure_day]),
-      })),
+      summaryRow(t("rsvp.s7.dates"), t("rsvp.s7.datesValue", { arrive, leave })),
       summaryRow(t("rsvp.s7.travel"), travel),
       summaryRow(t("rsvp.s7.wine"), wine),
       beautySummary());

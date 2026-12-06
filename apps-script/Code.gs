@@ -21,12 +21,12 @@ var MAX_TEXT = 500;
 var CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789'; // no 0 O o 1 l I
 
 var LABELS = {
-  arrival_day: { thu: '3 June (Thu)', fri: '4 June (Fri)', sat: '5 June (Sat)' },
-  arrival_time: { morning: 'Morning', afternoon: 'Afternoon', evening: 'Evening' },
-  departure_day: { sun: '6 June (Sun)', mon: '7 June (Mon)' },
-  travel_mode: { fly: 'Flying', train: 'Train', drive: 'Driving' },
-  airport: { psa: 'Pisa airport', flr: 'Florence airport' },
-  station: { pisa_centrale: 'Pisa Centrale', firenze_smn: 'Florence S.M. Novella', smf: 'San Miniato-Fucecchio', granaiolo: 'Granaiolo' },
+  arrival_day: { thu: '3 June (Thu)', fri: '4 June (Fri)', sat: '5 June (Sat)', unsure: 'Not sure yet' },
+  arrival_time: { morning: 'Morning', afternoon: 'Afternoon', evening: 'Evening', unsure: 'Not sure yet' },
+  departure_day: { sun: '6 June (Sun)', mon: '7 June (Mon)', unsure: 'Not sure yet' },
+  travel_mode: { fly: 'Flying', train: 'Train', drive: 'Driving', unsure: 'Not sure yet' },
+  airport: { psa: 'Pisa airport', flr: 'Florence airport', unsure: 'Not sure yet' },
+  station: { pisa_centrale: 'Pisa Centrale', firenze_smn: 'Florence S.M. Novella', smf: 'San Miniato-Fucecchio', granaiolo: 'Granaiolo', unsure: 'Not sure yet' },
   pizza: { yes: 'Yes', later: 'Arriving later' },
   wine: { yes: 'Yes', maybe: 'Maybe', no: 'No' },
   diet: { any: 'Anything goes', vegetarian: 'Vegetarian', vegan: 'Vegan', gluten_free: 'Gluten-free', other: 'Other' }
@@ -206,7 +206,7 @@ function validatePayload(p, h) {
   if (p.travel_mode === 'fly' && !LABELS.airport[out.airport]) return null;
   if (p.travel_mode === 'train' && !LABELS.station[out.station]) return null;
   out.pickup = moving ? p.pickup : null;
-  if (moving && typeof out.pickup !== 'boolean') return null;
+  if (moving && typeof out.pickup !== 'boolean' && out.pickup !== 'unsure') return null;
   out.travel_details = moving ? text(p.travel_details) : '';
   out.allergies = text(p.allergies);
   out.fridge_wishes = text(p.fridge_wishes);
@@ -252,7 +252,7 @@ function flatten(p, h) {
     }).join('; '),
     arrival_day: lbl('arrival_day'), arrival_time: lbl('arrival_time'), departure_day: lbl('departure_day'),
     travel_mode: lbl('travel_mode'), airport: lbl('airport'), station: lbl('station'),
-    pickup: p.pickup === true ? true : (p.pickup === false ? false : ''),
+    pickup: p.pickup === true ? true : (p.pickup === false ? false : (p.pickup === 'unsure' ? 'Not sure yet' : '')),
     travel_details: p.travel_details || '',
     pizza: lbl('pizza'), pizza_people: p.pizza === 'yes' ? n : 0,
     wine: lbl('wine'), wine_people: p.wine === 'yes' ? n : 0, wine_maybe_people: p.wine === 'maybe' ? n : 0,
@@ -465,16 +465,16 @@ function buildSummary(sh) {
   gap();
 
   title('ARRIVALS (people)');
-  rows.push(['', 'Morning', 'Afternoon', 'Evening', 'Total', '']);
-  ['thu', 'fri', 'sat'].forEach(function (d) {
+  rows.push(['', 'Morning', 'Afternoon', 'Evening', 'Time not sure', 'Total']);
+  ['thu', 'fri', 'sat', 'unsure'].forEach(function (d) {
     var day = LABELS.arrival_day[d];
-    var cells = ['morning', 'afternoon', 'evening'].map(function (t) {
+    var cells = ['morning', 'afternoon', 'evening', 'unsure'].map(function (t) {
       return '=SUMIFS(' + col('n_people') + ',' + col('arrival_day') + ',' + q(day) + ',' + col('arrival_time') + ',' + q(LABELS.arrival_time[t]) + ')';
     });
-    rows.push([day].concat(cells).concat(['=SUMIFS(' + col('n_people') + ',' + col('arrival_day') + ',' + q(day) + ')', '']));
+    rows.push([d === 'unsure' ? 'Day not sure yet' : day].concat(cells).concat(['=SUMIFS(' + col('n_people') + ',' + col('arrival_day') + ',' + q(day) + ')']));
   });
   title('DEPARTURES (people)');
-  ['sun', 'mon'].forEach(function (d) {
+  ['sun', 'mon', 'unsure'].forEach(function (d) {
     line(LABELS.departure_day[d], '=SUMIFS(' + col('n_people') + ',' + col('departure_day') + ',' + q(LABELS.departure_day[d]) + ')');
   });
   gap();
@@ -483,6 +483,9 @@ function buildSummary(sh) {
   [['airport', 'psa'], ['airport', 'flr'], ['station', 'pisa_centrale'], ['station', 'firenze_smn'], ['station', 'smf'], ['station', 'granaiolo']].forEach(function (pl) {
     line(LABELS[pl[0]][pl[1]], '=SUMIFS(' + col('n_people') + ',' + col('pickup') + ',TRUE,' + col(pl[0]) + ',' + q(LABELS[pl[0]][pl[1]]) + ')');
   });
+  line('Pick-up, airport/station not sure yet', '=SUMIFS(' + col('n_people') + ',' + col('pickup') + ',TRUE,' + col('airport') + ',"Not sure yet")+SUMIFS(' + col('n_people') + ',' + col('pickup') + ',TRUE,' + col('station') + ',"Not sure yet")');
+  line('Pick-up maybe', '=SUMIFS(' + col('n_people') + ',' + col('pickup') + ',"Not sure yet")');
+  line('Travel not sure yet', '=SUMIFS(' + col('n_people') + ',' + col('travel_mode') + ',"Not sure yet")');
   line('Full pick-up list', '→ see columns H–L');
   gap();
 

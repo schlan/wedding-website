@@ -189,7 +189,7 @@
       "coming": "Es kommen:",
       "notComing": "Kommen nicht:",
       "dates": "Daten:",
-      "datesValue": "{arrive} ({time}) bis {leave}",
+      "datesValue": "{arrive} bis {leave}",
       "travel": "Anreise:",
       "travelDrive": "Mit dem eigenen Auto",
       "travelFly": "Flug nach {place}",
@@ -202,7 +202,12 @@
       "emailInvalid": "Diese E-Mail-Adresse sieht nicht ganz richtig aus.",
       "privacy": "Wir nutzen eure Antworten nur, um das Wochenende zu planen.",
       "note": "Eine Nachricht an uns (optional)",
-      "beauty": "Haare & Make-up:"
+      "beauty": "Haare & Make-up:",
+      "arriveUnsure": "Ankunft noch unklar",
+      "leaveUnsure": "Abreise noch unklar",
+      "travelFlyUnsure": "Flug, Flughafen noch unklar",
+      "travelTrainUnsure": "Zug, Bahnhof noch unklar",
+      "travelPickupMaybe": ", vielleicht abholen"
     },
     "thanks": {
       "title": "Grazie!",
@@ -210,7 +215,8 @@
       "textNotComing": "Danke, dass ihr Bescheid gebt. Wir stoßen in der Toskana auf euch an.",
       "already": "Ihr habt schon geantwortet. Möchtet ihr etwas ändern?",
       "change": "Antworten ändern"
-    }
+    },
+    "unsure": "Noch unklar"
   },
   "sticky": "Zusagen",
   "footer": {

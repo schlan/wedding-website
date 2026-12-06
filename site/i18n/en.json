@@ -188,7 +188,7 @@
       "coming": "Coming:",
       "notComing": "Not coming:",
       "dates": "Dates:",
-      "datesValue": "{arrive} ({time}) to {leave}",
+      "datesValue": "{arrive} to {leave}",
       "travel": "Travel:",
       "travelDrive": "Driving ourselves",
       "travelFly": "Flying into {place}",
@@ -201,7 +201,12 @@
       "emailInvalid": "That email doesn't look quite right.",
       "privacy": "We'll only use your answers to plan the weekend.",
       "note": "A note for us (optional)",
-      "beauty": "Hair & make-up:"
+      "beauty": "Hair & make-up:",
+      "arriveUnsure": "arrival not sure yet",
+      "leaveUnsure": "departure not sure yet",
+      "travelFlyUnsure": "Flying, airport not sure yet",
+      "travelTrainUnsure": "Train, station not sure yet",
+      "travelPickupMaybe": ", pick-up maybe"
     },
     "thanks": {
       "title": "Grazie!",
@@ -209,7 +214,8 @@
       "textNotComing": "Thank you for letting us know. We'll raise a glass to you in Tuscany.",
       "already": "You've already replied. Want to change something?",
       "change": "Change your answers"
-    }
+    },
+    "unsure": "Not sure yet"
   },
   "sticky": "RSVP",
   "footer": {
