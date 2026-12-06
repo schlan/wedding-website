@@ -75,17 +75,9 @@
       "title": "Flughafen Florenz (FLR)",
       "text": "Etwa 40–45 Minuten mit dem Auto. Auch hier holen wir euch gern ab."
     },
-    "smf": {
-      "title": "Bahnhof San Miniato-Fucecchio",
-      "text": "Direkte Züge ab Pisa und Florenz, etwa 30–40 Minuten. Wir holen euch am Bahnhof ab."
-    },
-    "granaiolo": {
-      "title": "Bahnhof Granaiolo",
-      "text": "Der nächste Bahnhof zur Villa, etwa 13 Minuten mit dem Auto. Umsteigen in Empoli."
-    },
     "mainStations": {
       "title": "Pisa Centrale oder Florenz S. M. Novella",
-      "text": "Ihr kommt mit dem Zug von weiter weg? Wir holen euch auch an einem der beiden Hauptbahnhöfe ab."
+      "text": "Ihr kommt mit dem Zug? Wir holen euch an einem der beiden Hauptbahnhöfe ab."
     },
     "carHire": "Lust auf Ausflüge? Ein Mietwagen lohnt sich: Florenz, Pisa, Lucca, Volterra und San Gimignano sind gut erreichbar.",
     "maps": "In Google Maps öffnen",

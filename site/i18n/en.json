@@ -74,17 +74,9 @@
       "title": "Florence airport (FLR)",
       "text": "About 40–45 minutes by car. We can pick you up here too."
     },
-    "smf": {
-      "title": "San Miniato-Fucecchio station",
-      "text": "Direct trains from Pisa and Florence, about 30–40 minutes. We'll collect you from the station."
-    },
-    "granaiolo": {
-      "title": "Granaiolo station",
-      "text": "The closest station to the villa, about 13 minutes by car. Change at Empoli."
-    },
     "mainStations": {
       "title": "Pisa Centrale or Florence S.M. Novella",
-      "text": "Coming by train from further away? We can pick you up from either main station too."
+      "text": "Coming by train? We'll pick you up from either main station."
     },
     "carHire": "Fancy exploring? A hire car is a great idea: Florence, Pisa, Lucca, Volterra and San Gimignano are all within easy reach.",
     "maps": "Open in Google Maps",
