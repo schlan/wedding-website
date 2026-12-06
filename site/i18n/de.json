@@ -161,7 +161,7 @@
       "wineNo": "Eher nicht",
       "beauty": "Freitag: Haare & Make-up",
       "beautyText": "Am Hochzeitstag gibt es in der Villa einen Haar- und Make-up-Service. Ganz freiwillig und auf eigene Kosten: {price}. Tippt an, was ihr für wen möchtet.",
-      "beautyPrice": "{price} € pro Person",
+      "beautyPrice": "{hair} € für Haare und {makeup} € für Make-up, pro Person",
       "beautyPriceTbc": "Preis folgt",
       "hair": "Haare",
       "makeup": "Make-up"

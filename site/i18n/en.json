@@ -160,7 +160,7 @@
       "wineNo": "Not for us",
       "beauty": "Friday: hair & make-up",
       "beautyText": "On the wedding day a hair and make-up artist will be at the villa. Entirely optional, at your own cost: {price}. Tap what you'd like for each person.",
-      "beautyPrice": "€{price} per person",
+      "beautyPrice": "€{hair} for hair and €{makeup} for make-up, per person",
       "beautyPriceTbc": "price to follow",
       "hair": "Hair",
       "makeup": "Make-up"

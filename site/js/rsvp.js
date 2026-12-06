@@ -356,8 +356,9 @@ function step4() {
 
 /** Optional hair & make-up on the wedding day: two toggle chips per person coming. */
 function beautyBox() {
-  const price = String((window.SITE_CONFIG || {}).BEAUTY_PRICE || "").trim();
-  const priceText = price ? t("rsvp.s4.beautyPrice", { price }) : t("rsvp.s4.beautyPriceTbc");
+  const cfg = window.SITE_CONFIG || {};
+  const hair = String(cfg.BEAUTY_PRICE_HAIR || "").trim(), makeup = String(cfg.BEAUTY_PRICE_MAKEUP || "").trim();
+  const priceText = hair && makeup ? t("rsvp.s4.beautyPrice", { hair, makeup }) : t("rsvp.s4.beautyPriceTbc");
   return h("div", { class: "box beauty" },
     h("span", { class: "field__label beauty__title" }, t("rsvp.s4.beauty")),
     h("span", { class: "field__hint" }, t("rsvp.s4.beautyText", { price: priceText })),
