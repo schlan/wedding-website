@@ -37,9 +37,9 @@ To reset demo answers, clear the site's data in the browser.
 
 ## Going live, in order
 
-The site is hosted on **GitHub Pages** at <https://schlan.github.io/wedding-website/>. Every push to `main` that changes `site/` publishes it automatically (`.github/workflows/pages.yml`); watch progress under the repo's **Actions** tab.
+The site is hosted on **GitHub Pages** at <https://eado-seb.wedding/>. Every push to `main` that changes `site/` publishes it automatically (`.github/workflows/pages.yml`); watch progress under the repo's **Actions** tab.
 
-1. **Set up the RSVP Sheet**: follow [`apps-script/README.md`](apps-script/README.md). Use `https://schlan.github.io/wedding-website` as `site_url`.
+1. **Set up the RSVP Sheet**: follow [`apps-script/README.md`](apps-script/README.md). Use `https://eado-seb.wedding` as `site_url`.
 2. **Connect them**: in `site/config.js`, set `APPS_SCRIPT_URL` to the web app URL, and fill in `CONTACT_EMAIL` (plus `MAPS_URL` / `CEREMONY_TIME` if you have them). Commit and push.
 3. **Test with a real link** from the Guests tab (`invite_url`), on your phone: greeting, a full RSVP, then reopen the link to check the answers come back. Delete the test rows from Responses and Latest.
 4. **Send the links.**
@@ -51,7 +51,8 @@ Until step 2, the live site runs in demo mode (with a "Demo mode" badge).
 - The repo is public (free Pages needs that). The guest list lives only in the Google Sheet, never in the repo. `handoff/` (the brief and design files) is git-ignored and stays on your computer, so keep a backup of it.
 - `site/_headers` is only used by Netlify; GitHub Pages ignores it. The page itself carries `noindex` and a Content-Security-Policy, so search engines stay away and the security basics are covered.
 - `robots.txt` isn't at the domain root on a project page, so crawlers won't read it; the `noindex` tag still applies.
-- Custom domain (optional): repo **Settings → Pages → Custom domain**, then update `site_url` in the Sheet.
+- **Custom domain:** `eado-seb.wedding`, registered in AWS Route 53 (hosted zone with A/AAAA records to GitHub's four Pages IPs, and `www` CNAME → `schlan.github.io`). Set in repo **Settings → Pages → Custom domain**, with **Enforce HTTPS** on; GitHub renews the certificate automatically. Old `schlan.github.io/wedding-website/…` links redirect to it with their `?g=` code.
+- If the domain ever shows GitHub's "Site not found", re-run the deploy (Actions → Deploy site to GitHub Pages → Run workflow).
 
 **Moving to Netlify instead** also works without code changes: import the repo with *Base directory* `site`, no build command, *Publish directory* `site`.
 
@@ -64,7 +65,7 @@ Until step 2, the live site runs in demo mode (with a "Demo mode" badge).
 5. Contact email → `CONTACT_EMAIL` in `config.js`. **Needed before launch.**
 6. German copy review (`site/i18n/de.json`).
 7. Higher-resolution venue photos, especially the hero.
-8. Domain name (optional).
+8. ~~Domain name~~: done, `eado-seb.wedding`.
 9. Can guests leave on Saturday?
 10. Privacy line wording, and when to delete the Sheet.
 11. Re-check travel facts before launch.

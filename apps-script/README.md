@@ -19,7 +19,7 @@ About 10 minutes, no coding. You need a Google account. The Sheet stays private 
 
 ## 2. Add guests
 
-1. **Settings** tab: put the website address in `site_url` (B2), e.g. `https://schlan.github.io/wedding-website`. You can change it later; the invite links update on their own.
+1. **Settings** tab: put the website address in `site_url` (B2), e.g. `https://eado-seb.wedding`. You can change it later; the invite links update on their own.
 2. **Guests** tab: one row per person.
    | Column | What to type |
    |---|---|
