@@ -13,6 +13,8 @@
 // ---------------------------------------------------------------------------
 // Settings and vocabularies
 // ---------------------------------------------------------------------------
+// Bump when the script changes; GET <web app URL> shows it, so you can check which version is deployed.
+var VERSION = '2026-12-06';
 var SHEETS = { guests: 'Guests', settings: 'Settings', responses: 'Responses', latest: 'Latest', summary: 'Summary' };
 var GUEST_HEADERS = ['code', 'household', 'guest_id', 'name', 'child', 'lang', 'invite_url', 'notes', 'plus_one'];
 var MAX_ADDED = 6;
@@ -51,7 +53,7 @@ function doGet(e) {
   try {
     var p = (e && e.parameter) || {};
     if (p.action === 'guest') return json(lookupGuest(String(p.code || '')));
-    return json({ ok: true, service: 'rsvp' });
+    return json({ ok: true, service: 'rsvp', version: VERSION });
   } catch (err) {
     console.error(err);
     return json({ ok: false, error: 'server' });

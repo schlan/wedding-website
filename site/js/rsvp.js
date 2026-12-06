@@ -188,6 +188,7 @@ async function send() {
   try {
     const res = await submitRsvp(payload());
     ok = !!(res && res.ok);
+    if (!ok) console.warn("RSVP not saved:", res); // e.g. { ok: false, error: "invalid" } when the Sheet script is out of date
   } catch (e) {
     ok = false;
   }
