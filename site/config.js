@@ -5,8 +5,8 @@ window.SITE_CONFIG = {
   //   Try ?g=test, ?g=de, ?g=solo, ?g=plus (plus one), ?g=fail (lookup error), ?g=slow (timeout), ?g=sendfail (submit error).
   APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbwzdBktn49wRSmUOU1U_yL006SiYGH7G52tGkp_T0u2bnXUKelSHs-caoflb0wudUQJ/exec",
 
-  // TODO (open item 5): the couple's contact email. Needed before launch.
-  CONTACT_EMAIL: "",
+  // Contact email, shown in the footer and in the "use your personal link" message.
+  CONTACT_EMAIL: "sebastian.chlan@gmail.com",
 
   // TODO (open item 1): replace with a link to Casa Bini's exact address.
   MAPS_URL: "https://www.google.com/maps/search/?api=1&query=Casa+Bini+San+Miniato",

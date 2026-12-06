@@ -62,7 +62,7 @@ Until step 2, the live site runs in demo mode (with a "Demo mode" badge).
 2. Drive time from Pisa airport: now "about 45–50 minutes" (estimate from listings; check it once the exact address is known) → `travel.psa.text` in both i18n files.
 3. Ceremony time → `CEREMONY_TIME` in `config.js`.
 4. Winery for Saturday, once booked.
-5. Contact email → `CONTACT_EMAIL` in `config.js`. **Needed before launch.**
+5. ~~Contact email~~: done (`CONTACT_EMAIL` in `config.js`).
 6. German copy review (`site/i18n/de.json`).
 7. Higher-resolution venue photos, especially the hero.
 8. ~~Domain name~~: done, `eado-seb.wedding`.
