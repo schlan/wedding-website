@@ -1,2 +1,10 @@
+# Link-preview fetchers may read the page (for the WhatsApp/iMessage preview card).
+User-agent: WhatsApp
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+# Everyone else, including search engines: stay out.
 User-agent: *
 Disallow: /

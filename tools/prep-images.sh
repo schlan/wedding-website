@@ -34,12 +34,14 @@ do
   done
 done
 
-# Couple photos, cropped for the hero (originals stay in handoff/, which is not in git).
+# Couple photos, cropped for the hero and for the WhatsApp/link preview (og-preview, 1200×630, keep < 300 KB).
+# Originals stay in handoff/, which is not in git.
 # name:source:crop (x y width height, in original pixels):widths
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
 for spec in \
-  "hero-couple-garden:couple-garden:150 360 900 1100:600 900"
+  "hero-couple-garden:couple-garden:150 360 900 1100:600 900" \
+  "og-preview:couple-garden:0 300 1200 630:1200"
 do
   name=${spec%%:*}; rest=${spec#*:}
   src="$SRC/${rest%%:*}.jpg"; rest=${rest#*:}
@@ -47,8 +49,8 @@ do
   # Lossless intermediate of the crop, then resize. cwebp drops all metadata (location, camera) by default.
   cwebp -quiet -lossless -crop $crop "$src" -o "$TMP/$name.webp"
   for w in $widths; do
-    cwebp -quiet -q "$QUALITY" -resize "$w" 0 "$TMP/$name.webp" -o "$OUT/$name-$w.webp"
+    [ "$name" = og-preview ] || cwebp -quiet -q "$QUALITY" -resize "$w" 0 "$TMP/$name.webp" -o "$OUT/$name-$w.webp"
     sips -s format jpeg -s formatOptions "$QUALITY" --resampleWidth "$w" "$TMP/$name.webp" --out "$OUT/$name-$w.jpg" >/dev/null
-    echo "$name-$w  jpg $(wc -c < "$OUT/$name-$w.jpg" | tr -d ' ')B  webp $(wc -c < "$OUT/$name-$w.webp" | tr -d ' ')B"
+    echo "$name-$w  jpg $(wc -c < "$OUT/$name-$w.jpg" | tr -d ' ')B"
   done
 done
