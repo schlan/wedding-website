@@ -298,19 +298,10 @@ function step1() {
         }, "×")),
       att);
   });
-  const addedCount = s.guests.filter((g) => g.added && !g.plusOneOf).length;
   return [
     stepHeading(t("rsvp.s1.title")),
     h("p", { class: "step__intro" }, t("rsvp.s1.intro")),
     ...rows,
-    addedCount < MAX_ADDED ? h("button", {
-      type: "button", class: "link-btn", style: "align-self:flex-start", "data-key": "add",
-      on: { click: () => {
-        const g = { id: `new-${++addCounter}`, added: true, name: "", child: true, attending: true, diet: null, diet_other: "", beauty: [] };
-        s.guests.push(g);
-        ui.focus = { key: `name:${g.id}` }; render();
-      } },
-    }, t("rsvp.s1.add")) : null,
   ];
 }
 
