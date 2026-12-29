@@ -168,6 +168,14 @@ section[id], #top { scroll-margin-top: 12px; }
 .travel__car { font-size: 16px; line-height: 1.45; color: var(--muted); font-style: italic; }
 .travel__list .btn--outline { align-self: flex-start; }
 
+/* Good to know: dress code & gifts */
+.info { padding-top: 48px; }
+.info__grid { margin: 18px auto 0; max-width: 900px; display: grid; gap: 12px; }
+.info__card { background: #fff; border: 1px solid var(--card-border); border-radius: 18px; padding: 18px 20px; display: flex; flex-direction: column; gap: 6px; }
+.info__card .icon { margin-bottom: 4px; }
+.info__title { font-size: 20px; font-weight: 500; line-height: 1.3; }
+.info__text { font-size: 16px; line-height: 1.55; color: var(--muted); }
+
 /* RSVP band */
 .rsvp { position: relative; margin-top: 48px; padding: 40px var(--gutter) 44px; background: var(--sage-tint); scroll-margin-top: 0; }
 .rsvp__inner { max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; gap: 18px; }
@@ -344,6 +352,11 @@ textarea.input { padding: 12px; resize: vertical; min-height: 96px; }
   .how h3 { font-size: 20px; }
   .how p, .travel__car { font-size: 18px; }
 
+  .info { padding-top: 100px; }
+  .info__grid { margin-top: 28px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .info__card { border-radius: 22px; padding: 26px 26px; }
+  .info__title { font-size: 22px; }
+  .info__text { font-size: 18px; }
   .rsvp { margin-top: 100px; padding: 70px 32px 80px; }
   .rsvp__inner { gap: 26px; }
   .rsvp__title { font-size: 84px; }

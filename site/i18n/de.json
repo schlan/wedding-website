@@ -10,7 +10,8 @@
     "travel": "Anreise",
     "rsvp": "Zusagen",
     "language": "Sprache",
-    "monogramLabel": "Éadaoin & Sebastian, zurück nach oben"
+    "monogramLabel": "Éadaoin & Sebastian, zurück nach oben",
+    "info": "Gut zu wissen"
   },
   "demo": "Demo-Modus: Antworten bleiben in diesem Browser",
   "hero": {
@@ -82,6 +83,17 @@
     "carHire": "Lust auf Ausflüge? Ein Mietwagen lohnt sich: Florenz, Pisa, Lucca, Volterra und San Gimignano sind gut erreichbar.",
     "maps": "In Google Maps öffnen",
     "mapFlorence": "Florenz"
+  },
+  "info": {
+    "title": "Gut zu wissen",
+    "dress": {
+      "title": "Dresscode",
+      "text": "Es gibt keinen Dresscode: Zieht an, worin ihr euch wohlfühlt. Anfang Juni ist es in der Toskana heiß, also lieber leicht und luftig. Es wird eine entspannte Feier, ganz bestimmt kein Black Tie."
+    },
+    "gifts": {
+      "title": "Geschenke",
+      "text": "Dass ihr den Weg in die Toskana auf euch nehmt, ist für uns das schönste Geschenk. Wenn ihr trotzdem etwas schenken möchtet, freuen wir uns über einen Beitrag in bar statt Geschenken, denn nach Hause reisen wir nur mit unseren Koffern."
+    }
   },
   "rsvp": {
     "title": "RSVP",

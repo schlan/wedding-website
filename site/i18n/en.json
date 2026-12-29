@@ -9,7 +9,8 @@
     "travel": "Getting here",
     "rsvp": "RSVP",
     "language": "Language",
-    "monogramLabel": "Éadaoin & Sebastian, back to the top"
+    "monogramLabel": "Éadaoin & Sebastian, back to the top",
+    "info": "Good to know"
   },
   "demo": "Demo mode: answers stay in this browser",
   "hero": {
@@ -81,6 +82,17 @@
     "carHire": "Fancy exploring? A hire car is a great idea: Florence, Pisa, Lucca, Volterra and San Gimignano are all within easy reach.",
     "maps": "Open in Google Maps",
     "mapFlorence": "Florence"
+  },
+  "info": {
+    "title": "Good to know",
+    "dress": {
+      "title": "Dress code",
+      "text": "There's no dress code: come as you are and wear whatever you feel good in. Early June in Tuscany is hot, so think light and breezy. It's a relaxed celebration, definitely not black tie."
+    },
+    "gifts": {
+      "title": "Gifts",
+      "text": "Having you with us in Tuscany is the best gift we could ask for, and we know the journey is already a big one. If you'd still like to mark the day, we'd be grateful for a contribution in cash rather than presents, as we'll be travelling home with just our suitcases."
+    }
   },
   "rsvp": {
     "title": "RSVP",
